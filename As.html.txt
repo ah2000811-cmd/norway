@@ -1,0 +1,238 @@
+    // --- 1. 首頁 (Dashboard) ---
+    function Dashboard({ trips, setActiveTrip, setTab }) {
+      return (
+        <div>
+          <h2 className="text-2xl font-bold mb-6">我的旅程首頁</h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            {trips.map(trip => (
+              <div 
+                key={trip.id} 
+                onClick={() => { setActiveTrip(trip); setTab('detail'); }}
+                className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md cursor-pointer border transition-all"
+              >
+                <img src={trip.coverImage} className="h-40 w-full object-cover" />
+                <div className="p-5">
+                  <h3 className="font-bold text-lg">{trip.title}</h3>
+                  <p className="text-xs text-slate-500 mt-1">{trip.startDate} ~ {trip.endDate}</p>
+                  <div className="mt-4 pt-3 border-t flex justify-between items-center text-xs text-red-600 font-bold">
+                    <span>進入規劃畫面</span>
+                    <i className="fa-solid fa-arrow-right"></i>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    // --- 2. 行程規劃 (TripDetail) ---
+    function TripDetail({ trip, setTrips }) {
+      const [dayIdx, setDayIdx] = useState(0);
+      const currentDay = trip.dailyItinerary[dayIdx] || trip.dailyItinerary[0];
+
+      return (
+        <div className="space-y-6">
+          <h2 className="text-2xl font-bold">{trip.title}</h2>
+          <div className="flex gap-2">
+            {trip.dailyItinerary.map((d, idx) => (
+              <button 
+                key={idx} 
+                onClick={() => setDayIdx(idx)}
+                className={`px-4 py-2 rounded-xl text-xs font-bold ${dayIdx === idx ? 'bg-red-600 text-white' : 'bg-white border'}`}
+              >
+                Day {d.day} ({d.weather})
+              </button>
+            ))}
+          </div>
+
+          <div className="bg-white p-6 rounded-3xl border space-y-4">
+            <h3 className="font-bold">Day {currentDay.day} 行程時間軸 ({currentDay.date})</h3>
+            <div className="space-y-3">
+              {currentDay.activities.map(act => (
+                <div key={act.id} className="flex justify-between items-center p-3 bg-slate-50 rounded-2xl">
+                  <div>
+                    <span className="text-xs font-bold text-red-600 mr-2">{act.time}</span>
+                    <span className="font-bold text-sm">{act.location}</span>
+                  </div>
+                  <span className="text-sm font-bold">¥{act.cost}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --- 3. 預算 (Budget) ---
+    function Budget({ trip }) {
+      let totalSpent = 0;
+      trip.dailyItinerary.forEach(d => d.activities.forEach(a => totalSpent += a.cost));
+
+      return (
+        <div className="space-y-6">
+          <h2 className="text-2xl font-bold">預算追蹤</h2>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="bg-white p-6 rounded-3xl border">
+              <span className="text-xs text-slate-400 font-bold">總預算</span>
+              <div className="text-xl font-bold mt-1">¥{trip.budget.total}</div>
+            </div>
+            <div className="bg-white p-6 rounded-3xl border">
+              <span className="text-xs text-slate-400 font-bold">已花費</span>
+              <div className="text-xl font-bold text-red-600 mt-1">¥{totalSpent}</div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --- 4. 工具箱 (Toolbox) ---
+    function Toolbox({ trip }) {
+      const [nok, setNok] = useState(100);
+      return (
+        <div className="space-y-6">
+          <h2 className="text-2xl font-bold">旅行工具箱</h2>
+          <div className="bg-white p-6 rounded-3xl border max-w-md">
+            <h3 className="font-bold mb-4">貨幣轉換 (NOK ⇄ MOP)</h3>
+            <label className="text-xs text-slate-500">挪威克朗 (NOK)</label>
+            <input 
+              type="number" 
+              value={nok} 
+              onChange={e => setNok(e.target.value)} 
+              className="w-full p-2 border rounded-xl font-bold mb-3"
+            />
+            <label className="text-xs text-slate-500">澳門幣 (MOP)</label>
+            <input 
+              type="number" 
+              value={(nok * 0.8647).toFixed(2)} 
+              readOnly 
+              className="w-full p-2 bg-slate-100 rounded-xl font-bold text-red-600"
+            />
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
+    // --- 1. 首頁 (Dashboard) ---
+    function Dashboard({ trips, setActiveTrip, setTab }) {
+      return (
+        <div>
+          <h2 className="text-2xl font-bold mb-6">我的旅程首頁</h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            {trips.map(trip => (
+              <div 
+                key={trip.id} 
+                onClick={() => { setActiveTrip(trip); setTab('detail'); }}
+                className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md cursor-pointer border transition-all"
+              >
+                <img src={trip.coverImage} className="h-40 w-full object-cover" />
+                <div className="p-5">
+                  <h3 className="font-bold text-lg">{trip.title}</h3>
+                  <p className="text-xs text-slate-500 mt-1">{trip.startDate} ~ {trip.endDate}</p>
+                  <div className="mt-4 pt-3 border-t flex justify-between items-center text-xs text-red-600 font-bold">
+                    <span>進入規劃畫面</span>
+                    <i className="fa-solid fa-arrow-right"></i>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    // --- 2. 行程規劃 (TripDetail) ---
+    function TripDetail({ trip, setTrips }) {
+      const [dayIdx, setDayIdx] = useState(0);
+      const currentDay = trip.dailyItinerary[dayIdx] || trip.dailyItinerary[0];
+
+      return (
+        <div className="space-y-6">
+          <h2 className="text-2xl font-bold">{trip.title}</h2>
+          <div className="flex gap-2">
+            {trip.dailyItinerary.map((d, idx) => (
+              <button 
+                key={idx} 
+                onClick={() => setDayIdx(idx)}
+                className={`px-4 py-2 rounded-xl text-xs font-bold ${dayIdx === idx ? 'bg-red-600 text-white' : 'bg-white border'}`}
+              >
+                Day {d.day} ({d.weather})
+              </button>
+            ))}
+          </div>
+
+          <div className="bg-white p-6 rounded-3xl border space-y-4">
+            <h3 className="font-bold">Day {currentDay.day} 行程時間軸 ({currentDay.date})</h3>
+            <div className="space-y-3">
+              {currentDay.activities.map(act => (
+                <div key={act.id} className="flex justify-between items-center p-3 bg-slate-50 rounded-2xl">
+                  <div>
+                    <span className="text-xs font-bold text-red-600 mr-2">{act.time}</span>
+                    <span className="font-bold text-sm">{act.location}</span>
+                  </div>
+                  <span className="text-sm font-bold">¥{act.cost}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --- 3. 預算 (Budget) ---
+    function Budget({ trip }) {
+      let totalSpent = 0;
+      trip.dailyItinerary.forEach(d => d.activities.forEach(a => totalSpent += a.cost));
+
+      return (
+        <div className="space-y-6">
+          <h2 className="text-2xl font-bold">預算追蹤</h2>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="bg-white p-6 rounded-3xl border">
+              <span className="text-xs text-slate-400 font-bold">總預算</span>
+              <div className="text-xl font-bold mt-1">¥{trip.budget.total}</div>
+            </div>
+            <div className="bg-white p-6 rounded-3xl border">
+              <span className="text-xs text-slate-400 font-bold">已花費</span>
+              <div className="text-xl font-bold text-red-600 mt-1">¥{totalSpent}</div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --- 4. 工具箱 (Toolbox) ---
+    function Toolbox({ trip }) {
+      const [nok, setNok] = useState(100);
+      return (
+        <div className="space-y-6">
+          <h2 className="text-2xl font-bold">旅行工具箱</h2>
+          <div className="bg-white p-6 rounded-3xl border max-w-md">
+            <h3 className="font-bold mb-4">貨幣轉換 (NOK ⇄ MOP)</h3>
+            <label className="text-xs text-slate-500">挪威克朗 (NOK)</label>
+            <input 
+              type="number" 
+              value={nok} 
+              onChange={e => setNok(e.target.value)} 
+              className="w-full p-2 border rounded-xl font-bold mb-3"
+            />
+            <label className="text-xs text-slate-500">澳門幣 (MOP)</label>
+            <input 
+              type="number" 
+              value={(nok * 0.8647).toFixed(2)} 
+              readOnly 
+              className="w-full p-2 bg-slate-100 rounded-xl font-bold text-red-600"
+            />
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
